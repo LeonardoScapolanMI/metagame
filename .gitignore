@@ -1,0 +1,7 @@
+build/
+*.exe
+*.lib
+*.obj
+match_history.json
+.vs/
+.vscode/
