@@ -38,7 +38,7 @@ std::string     resultToString(MatchResult r);
 MatchResult     resultFromString(const std::string& s);
 
 // Comparators for sorting match collections
-[[nodiscard]] bool byNewestFirst(const Match* a, const Match* b) noexcept;
-[[nodiscard]] bool byOldestFirst(const Match* a, const Match* b) noexcept;
+[[nodiscard]] bool byNewestFirst(const Match& a, const Match& b) noexcept;
+[[nodiscard]] bool byOldestFirst(const Match& a, const Match& b) noexcept;
 
 } // namespace metagame

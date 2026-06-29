@@ -5,11 +5,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Compiler warnings — treat your code seriously
+# needed to apply warning as error only to this project code, and not external libraries
 if(MSVC)
-    add_compile_options(/W4 /WX)
+    set(PROJECT_WARNING_FLAGS /W4 /WX)
 else()
-    add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+    set(PROJECT_WARNING_FLAGS -Wall -Wextra -Wpedantic -Werror)
 endif()
 
 # ── Dependencies ─────────────────────────────────────────────────────────────
@@ -32,6 +32,8 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
+find_package(Threads REQUIRED)
+
 # ── Library target ────────────────────────────────────────────────────────────
 
 add_library(metagame_lib
@@ -50,10 +52,17 @@ target_include_directories(metagame_lib
         ${nlohmann_json_SOURCE_DIR}/single_include
 )
 
+target_link_libraries(metagame_lib
+    PUBLIC
+        Threads::Threads
+)
+
 # ── Executable ────────────────────────────────────────────────────────────────
 
 add_executable(metagame src/main.cpp)
-target_link_libraries(metagame PRIVATE metagame_lib)
+target_link_libraries(metagame 
+    PRIVATE 
+        metagame_lib)
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
 
@@ -65,13 +74,19 @@ add_executable(metagame_tests
     tests/test_leaderboard.cpp
     tests/test_match_history.cpp
     tests/test_file_system_utils.cpp
+    tests/test_match_history_concurrency.cpp
 )
 
 target_link_libraries(metagame_tests
     PRIVATE
         metagame_lib
         Catch2::Catch2WithMain
+        Threads::Threads
 )
+
+target_compile_options(metagame_lib PRIVATE ${PROJECT_WARNING_FLAGS})
+target_compile_options(metagame PRIVATE ${PROJECT_WARNING_FLAGS})
+target_compile_options(metagame_tests PRIVATE ${PROJECT_WARNING_FLAGS})
 
 include(CTest)
 include(Catch)

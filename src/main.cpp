@@ -102,9 +102,9 @@ int main() {
     auto p0Matches = history.matchesForPlayer(players[0].id);
     std::sort(p0Matches.begin(), p0Matches.end(), byNewestFirst);
     std::cout << "  " << p0Matches.size() << " matches found\n";
-    for (const auto* m : p0Matches) {
-        const auto* e = m->entryFor(players[0].id);
-        std::cout << "  [" << m->id << "] " << m->gameMode
+    for (const auto& m : p0Matches) {
+        const auto* e = m.entryFor(players[0].id);
+        std::cout << "  [" << m.id << "] " << m.gameMode
                   << "  result=" << resultToString(e->result) << "\n";
     }
 

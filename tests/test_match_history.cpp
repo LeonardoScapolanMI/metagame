@@ -1,6 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
 #include "MatchHistoryManager.h"
-#include <filesystem>
 
 using namespace metagame;
 
@@ -36,8 +35,8 @@ TEST_CASE("matchesForPlayer returns only relevant matches", "[MatchHistoryManage
 
     auto p1Matches = mgr.matchesForPlayer("p1");
     REQUIRE(p1Matches.size() == 2);
-    for (const auto* m : p1Matches) {
-        REQUIRE(m->entryFor("p1") != nullptr);
+    for (const auto& m : p1Matches) {
+        REQUIRE(m.entryFor("p1") != nullptr);
     }
 }
 
@@ -45,13 +44,13 @@ TEST_CASE("findById finds existing match", "[MatchHistoryManager]") {
     MatchHistoryManager mgr;
     mgr.addMatch(makeMatch("m1", "p1", MatchResult::Win));
     auto result = mgr.findById("m1");
-    REQUIRE(result != nullptr);
+    REQUIRE(result.has_value());
     REQUIRE(result->id == "m1");
 }
 
-TEST_CASE("findById returns nullptr for missing match", "[MatchHistoryManager]") {
+TEST_CASE("findById returns nullopt for missing match", "[MatchHistoryManager]") {
     MatchHistoryManager mgr;
-    REQUIRE_FALSE(mgr.findById("nonexistent") != nullptr);
+    REQUIRE_FALSE(mgr.findById("nonexistent").has_value());
 }
 
 TEST_CASE("toJson and fromJson round-trip preserves all matches", "[MatchHistoryManager]") {
@@ -62,6 +61,6 @@ TEST_CASE("toJson and fromJson round-trip preserves all matches", "[MatchHistory
     auto reloaded = MatchHistoryManager::fromJson(original.toJson());
 
     REQUIRE(reloaded.size() == original.size());
-    REQUIRE(reloaded.findById("m1") != nullptr);
-    REQUIRE(reloaded.findById("m2") != nullptr);
+    REQUIRE(reloaded.findById("m1").has_value());
+    REQUIRE(reloaded.findById("m2").has_value());
 }

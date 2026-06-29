@@ -22,12 +22,12 @@ MatchResult resultFromString(const std::string& s) {
     throw std::invalid_argument("Unknown MatchResult string: " + s);
 }
 
-bool byNewestFirst(const Match* a, const Match* b) noexcept {
-    return a->timestampEpoch > b->timestampEpoch;
+bool byNewestFirst(const Match& a, const Match& b) noexcept {
+    return a.timestampEpoch > b.timestampEpoch;
 }
 
-bool byOldestFirst(const Match* a, const Match* b) noexcept {
-    return a->timestampEpoch < b->timestampEpoch;
+bool byOldestFirst(const Match& a, const Match& b) noexcept {
+    return a.timestampEpoch < b.timestampEpoch;
 }
 
 // Match implementation

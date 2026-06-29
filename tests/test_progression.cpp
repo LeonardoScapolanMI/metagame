@@ -90,10 +90,9 @@ TEST_CASE("No reward when level unchanged", "[ProgressionSystem]") {
 
     Player p; p.id = "p1";
 
-    // Play one match — not enough XP to reach level 2
     MatchEntry e;
     e.playerId = p.id;
-    e.result   = MatchResult::Win;
+    e.result   = MatchResult::Loss;
     auto rewards = ps.applyMatch(p, e);
 
     REQUIRE(p.level == 1);
